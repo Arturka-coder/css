@@ -17,7 +17,7 @@ namespace AirlineProject.UI
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("=== АВИАКОМПАНИЯ (АВИАПАРК) ===");
+                Console.WriteLine("Самолеты");
                 Console.WriteLine("1. Показать весь список самолетов");
                 Console.WriteLine("2. Показать общую вместимость и грузоподъемность");
                 Console.WriteLine("3. Сортировать самолеты по дальности полета");
