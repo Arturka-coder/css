@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hospital.BusinessObjects/Hospital.BusinessObjects.csproj" />
+    <Project Path="src/Hospital.ConsoleApp/Hospital.ConsoleApp.csproj" />
+    <Project Path="src/Hospital.DataObjects/Hospital.DataObjects.csproj" />
+    <Project Path="src/Hospital.Services/Hospital.Services.csproj" />
+  </Folder>
+</Solution>
