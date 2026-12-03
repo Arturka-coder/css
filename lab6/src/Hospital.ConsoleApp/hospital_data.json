@@ -1,0 +1,63 @@
+{
+  "Departments": [
+    {
+      "Id": "8c26fcab-5558-4510-8612-9335ad005529",
+      "Name": "\u041A\u0430\u0440\u0434\u0438\u043E\u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    },
+    {
+      "Id": "c88e2272-496c-4d98-ac87-879377aa1080",
+      "Name": "\u0425\u0438\u0440\u0443\u0440\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    },
+    {
+      "Id": "c087dc40-8b8b-4810-832e-ae6cbd0ebf7c",
+      "Name": "\u041D\u0435\u0432\u0440\u043E\u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    }
+  ],
+  "Doctors": [
+    {
+      "Id": "72d402e8-7147-4054-b5fa-7d6cd0047034",
+      "FullName": "\u0418\u0432\u0430\u043D\u043E\u0432 \u0418.\u0418.",
+      "Specialization": "\u0414\u0435\u0436\u0443\u0440\u043D\u044B\u0439 \u0432\u0440\u0430\u0447 / \u0422\u0435\u0440\u0430\u043F\u0435\u0432\u0442",
+      "IsOnDuty": true,
+      "Errors": []
+    },
+    {
+      "Id": "eefbf999-a24b-443a-9065-b14ba650c86a",
+      "FullName": "\u041F\u0435\u0442\u0440\u043E\u0432\u0430 \u0410.\u0421.",
+      "Specialization": "\u041A\u0430\u0440\u0434\u0438\u043E\u043B\u043E\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    },
+    {
+      "Id": "4a818baa-6568-4bb0-9440-f2643df2fe2a",
+      "FullName": "\u0421\u043C\u0438\u0440\u043D\u043E\u0432 \u0414.\u0412.",
+      "Specialization": "\u0425\u0438\u0440\u0443\u0440\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    },
+    {
+      "Id": "48ec4da3-3fd4-42b3-a7c2-bece2cfe21c5",
+      "FullName": "\u041A\u0443\u0437\u043D\u0435\u0446\u043E\u0432\u0430 \u0415.\u041C.",
+      "Specialization": "\u041D\u0435\u0432\u0440\u043E\u043B\u043E\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    }
+  ],
+  "Nurses": [
+    {
+      "Id": "bcc8d259-b5f0-4b8b-b1db-71437f841827",
+      "FullName": "\u0421\u043E\u043A\u043E\u043B\u043E\u0432\u0430 \u041C.\u041F.",
+      "Errors": []
+    },
+    {
+      "Id": "a028898f-c08f-46e2-b00a-b9aa0a2841dc",
+      "FullName": "\u041C\u043E\u0440\u043E\u0437\u043E\u0432\u0430 \u041E.\u041D.",
+      "Errors": []
+    }
+  ],
+  "Patients": [],
+  "MedicalRecords": []
+}

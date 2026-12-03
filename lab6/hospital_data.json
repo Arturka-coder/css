@@ -1,0 +1,100 @@
+{
+  "Departments": [
+    {
+      "Id": "5a554e42-0e38-4ee5-ba4e-2ccc76d2cef6",
+      "Name": "\u041A\u0430\u0440\u0434\u0438\u043E\u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    },
+    {
+      "Id": "0d17f2f6-6c81-43bb-b6b4-6014295df2ec",
+      "Name": "\u0425\u0438\u0440\u0443\u0440\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    },
+    {
+      "Id": "0e9bdd05-26d9-4c7c-a6fe-6bbd095ae0ed",
+      "Name": "\u041D\u0435\u0432\u0440\u043E\u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+      "Errors": []
+    }
+  ],
+  "Doctors": [
+    {
+      "Id": "60fa681d-b824-45bc-9536-dcf4e0b0c32a",
+      "FullName": "\u0418\u0432\u0430\u043D\u043E\u0432 \u0418.\u0418.",
+      "Specialization": "\u0414\u0435\u0436\u0443\u0440\u043D\u044B\u0439 \u0432\u0440\u0430\u0447 / \u0422\u0435\u0440\u0430\u043F\u0435\u0432\u0442",
+      "IsOnDuty": true,
+      "Errors": []
+    },
+    {
+      "Id": "c6f58e1a-60dd-442a-aaec-7a2477aef88c",
+      "FullName": "\u041F\u0435\u0442\u0440\u043E\u0432\u0430 \u0410.\u0421.",
+      "Specialization": "\u041A\u0430\u0440\u0434\u0438\u043E\u043B\u043E\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    },
+    {
+      "Id": "82430e6d-f911-4531-9bb1-f28a655e4491",
+      "FullName": "\u0421\u043C\u0438\u0440\u043D\u043E\u0432 \u0414.\u0412.",
+      "Specialization": "\u0425\u0438\u0440\u0443\u0440\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    },
+    {
+      "Id": "4178c559-8286-43d0-8713-e904e70d41f6",
+      "FullName": "\u041A\u0443\u0437\u043D\u0435\u0446\u043E\u0432\u0430 \u0415.\u041C.",
+      "Specialization": "\u041D\u0435\u0432\u0440\u043E\u043B\u043E\u0433",
+      "IsOnDuty": false,
+      "Errors": []
+    },
+    {
+      "Id": "69315021-da4e-4b5c-bdbe-ba04cb5977f9",
+      "FullName": "\u0411\u043E\u0441\u0441 \u0411\u041E\u0421\u0421 \u041A\u0423\u0420\u042C\u042F\u041D",
+      "Specialization": "\u043F\u0438\u0434\u043E\u0440\u0430\u0441",
+      "IsOnDuty": false,
+      "Errors": []
+    }
+  ],
+  "Nurses": [
+    {
+      "Id": "a420466c-f3a9-4ec6-a040-d0d95a0b4315",
+      "FullName": "\u0421\u043E\u043A\u043E\u043B\u043E\u0432\u0430 \u041C.\u041F.",
+      "Errors": []
+    },
+    {
+      "Id": "d94430d3-4f64-424f-be1b-b5bf38b29d5c",
+      "FullName": "\u041C\u043E\u0440\u043E\u0437\u043E\u0432\u0430 \u041E.\u041D.",
+      "Errors": []
+    }
+  ],
+  "Patients": [
+    {
+      "Id": "e3b46605-0ff9-4c67-b342-598bc8ddeea6",
+      "FullName": "\u043E\u043B\u044B\u0442\u0430\u0448\u0442\u044B \u044B\u043B\u0430\u044B\u0430\u0442 \u0434\u044B\u0442\u043A\u0430\u044B",
+      "BirthDate": "2001-12-03T00:00:00+02:00",
+      "PolicyNumber": "3",
+      "Errors": []
+    }
+  ],
+  "MedicalRecords": [
+    {
+      "Id": "71fa1190-c218-4eec-9942-26f287bd9431",
+      "PatientId": "e3b46605-0ff9-4c67-b342-598bc8ddeea6",
+      "AdmissionDiagnosis": "\u0432\u043B\u0434\u043A\u043C",
+      "AdmissionDate": "2026-12-03T10:55:47.2659944+03:00",
+      "DischargeDate": "2026-12-03T10:56:16.3440854+03:00",
+      "DepartmentId": "0d17f2f6-6c81-43bb-b6b4-6014295df2ec",
+      "AttendingDoctorId": "82430e6d-f911-4531-9bb1-f28a655e4491",
+      "Appointments": [],
+      "DischargeSummary": {
+        "PatientId": "e3b46605-0ff9-4c67-b342-598bc8ddeea6",
+        "PatientFullName": "\u043E\u043B\u044B\u0442\u0430\u0448\u0442\u044B \u044B\u043B\u0430\u044B\u0430\u0442 \u0434\u044B\u0442\u043A\u0430\u044B",
+        "AdmissionDate": "2026-12-03T10:55:47.2659944+03:00",
+        "DischargeDate": "2026-12-03T10:56:16.3440854+03:00",
+        "AdmissionDiagnosis": "\u0432\u043B\u0434\u043A\u043C",
+        "DepartmentName": "\u0425\u0438\u0440\u0443\u0440\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+        "AttendingDoctorName": "\u0421\u043C\u0438\u0440\u043D\u043E\u0432 \u0414.\u0412.",
+        "CompletedAppointments": []
+      },
+      "Errors": []
+    }
+  ]
+}
