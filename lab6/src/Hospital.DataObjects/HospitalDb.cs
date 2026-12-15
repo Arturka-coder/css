@@ -10,3 +10,4 @@ public sealed class HospitalDb
     public List<Patient> Patients { get; set; } = new();
     public List<MedicalRecord> MedicalRecords { get; set; } = new();
 }
+..
