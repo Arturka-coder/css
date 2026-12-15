@@ -72,6 +72,13 @@
       "BirthDate": "2001-12-03T00:00:00+02:00",
       "PolicyNumber": "3",
       "Errors": []
+    },
+    {
+      "Id": "06ce8884-ba36-44d2-a2b4-3ebb2c4d07f2",
+      "FullName": "\u0411\u041E\u0421\u0421 \u0411\u041E\u0421\u0421\u041E\u0412\u0418\u0427 \u0411\u041E\u0421\u0421",
+      "BirthDate": "2010-12-19T00:00:00",
+      "PolicyNumber": "23",
+      "Errors": []
     }
   ],
   "MedicalRecords": [
@@ -92,6 +99,41 @@
         "AdmissionDiagnosis": "\u0432\u043B\u0434\u043A\u043C",
         "DepartmentName": "\u0425\u0438\u0440\u0443\u0440\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
         "AttendingDoctorName": "\u0421\u043C\u0438\u0440\u043D\u043E\u0432 \u0414.\u0412.",
+        "CompletedAppointments": []
+      },
+      "Errors": []
+    },
+    {
+      "Id": "be69cc78-9d9f-4dd5-81e9-19335eb4acb5",
+      "PatientId": "06ce8884-ba36-44d2-a2b4-3ebb2c4d07f2",
+      "AdmissionDiagnosis": "\u043B\u043E\u0445",
+      "AdmissionDate": "2026-12-15T09:28:37.9988342+03:00",
+      "DischargeDate": "2026-12-15T09:30:01.9591649+03:00",
+      "DepartmentId": "0d17f2f6-6c81-43bb-b6b4-6014295df2ec",
+      "AttendingDoctorId": "60fa681d-b824-45bc-9536-dcf4e0b0c32a",
+      "Appointments": [
+        {
+          "Id": "2ed1b3d3-a699-4c44-83ff-34942fcf6068",
+          "Category": 0,
+          "MedicationKind": 1,
+          "Title": "\u044C\u043A\u043F\u0437\u0443\u0442",
+          "InjectionCount": 8,
+          "Dosage": null,
+          "DaysCount": null,
+          "IsCompleted": false,
+          "ExecutedBy": null,
+          "ExecutedAt": null,
+          "Errors": []
+        }
+      ],
+      "DischargeSummary": {
+        "PatientId": "06ce8884-ba36-44d2-a2b4-3ebb2c4d07f2",
+        "PatientFullName": "\u0411\u041E\u0421\u0421 \u0411\u041E\u0421\u0421\u041E\u0412\u0418\u0427 \u0411\u041E\u0421\u0421",
+        "AdmissionDate": "2026-12-15T09:28:37.9988342+03:00",
+        "DischargeDate": "2026-12-15T09:30:01.9591649+03:00",
+        "AdmissionDiagnosis": "\u043B\u043E\u0445",
+        "DepartmentName": "\u0425\u0438\u0440\u0443\u0440\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u043E\u0442\u0434\u0435\u043B\u0435\u043D\u0438\u0435",
+        "AttendingDoctorName": "\u0418\u0432\u0430\u043D\u043E\u0432 \u0418.\u0418.",
         "CompletedAppointments": []
       },
       "Errors": []
