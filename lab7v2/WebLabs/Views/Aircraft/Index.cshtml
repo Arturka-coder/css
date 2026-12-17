@@ -1,11 +1,150 @@
-@model List<WebLabs.DAL.Entities.Aircraft>
-@{ ViewData["Title"] = "Авиапарк"; ViewData["PageHeading"] = "Управление авиапарком"; }
-<div class="list-intro"><div><span class="eyebrow accent">FLEET DIRECTORY / 02</span><h2>Ваш авиапарк</h2><p>Каталог воздушных судов и их технических характеристик.</p></div><a class="btn-primary-custom" asp-action="Create">＋ Добавить самолёт</a></div>
-<form method="get" class="filter-panel"><div class="search-wrap"><span>⌕</span><input name="search" value="@ViewBag.Search" placeholder="Поиск по модели или производителю..." /></div><select name="type"><option value="All" selected="@(ViewBag.Type == "All")">Все типы</option><option value="Passenger" selected="@(ViewBag.Type == "Passenger")">Пассажирские</option><option value="Cargo" selected="@(ViewBag.Type == "Cargo")">Грузовые</option><option value="Business" selected="@(ViewBag.Type == "Business")">Бизнес-джеты</option></select><select name="sort"><option value="name" selected="@(ViewBag.Sort == "name")">По названию</option><option value="range" selected="@(ViewBag.Sort == "range")">По дальности</option><option value="fuel" selected="@(ViewBag.Sort == "fuel")">По расходу топлива</option><option value="capacity" selected="@(ViewBag.Sort == "capacity")">По вместимости</option></select><button class="filter-button" type="submit">Применить</button></form>
-<div class="results-line"><span>Найдено воздушных судов: <b>@Model.Count</b></span><span>Все характеристики указаны в метрической системе</span></div>
-<div class="aircraft-grid">
-@foreach (var a in Model) {
-<div class="aircraft-card"><div class="aircraft-card-top"><span class="type-badge @a.Type.ToLowerInvariant()">@(a.Type == "Passenger" ? "PASSENGER" : a.Type == "Cargo" ? "CARGO" : "BUSINESS")</span><span class="aircraft-id">AF-@a.Id.ToString("000")</span></div><div class="aircraft-visual"><div class="visual-ring"></div><span>✈</span></div><div class="aircraft-title"><h3>@a.Model</h3><p>@(a.Manufacturer ?? "Производитель не указан")</p></div><div class="aircraft-metrics"><div><b>@a.FlightRange.ToString("N0")</b><small>Дальность, км</small></div><div><b>@a.PassengerCapacity</b><small>Пассажиры</small></div><div><b>@a.CargoCapacity.ToString("N1") т</b><small>Груз</small></div></div><a class="card-open" asp-action="Details" asp-route-id="@a.Id">Открыть характеристики <span>↗</span></a></div>
+﻿@model List<WebLabs.DAL.Entities.Aircraft>
+
+@{
+    ViewData["Title"] = "Авиапарк";
+    ViewData["PageHeading"] = "Управление авиапарком";
 }
+
+<div class="list-intro">
+    <div>
+        <span class="eyebrow accent">FLEET DIRECTORY / 02</span>
+        <h2>Ваш авиапарк</h2>
+        <p>Поиск, сортировка и анализ технических характеристик воздушных судов.</p>
+    </div>
+    <a class="btn-primary-custom" asp-action="Create">＋ Добавить самолёт</a>
 </div>
-@if (Model.Count == 0) { <div class="empty-state"><span>✈</span><h3>Самолёты не найдены</h3><p>Измените параметры поиска или добавьте новое воздушное судно.</p><a asp-action="Create" class="btn-primary-custom">Добавить самолёт</a></div> }
+
+<form method="get" class="filter-panel">
+    <div class="search-wrap">
+        <span>⌕</span>
+        <input name="search" value="@ViewBag.Search"
+               placeholder="Поиск по модели или производителю..." />
+    </div>
+
+    <select name="type">
+        <option value="All">Все типы</option>
+        <option value="Passenger" selected="@(ViewBag.Type == "Passenger")">Пассажирские</option>
+        <option value="Cargo" selected="@(ViewBag.Type == "Cargo")">Грузовые</option>
+        <option value="Business" selected="@(ViewBag.Type == "Business")">Бизнес-джеты</option>
+    </select>
+
+    <select name="sort">
+        <option value="name" selected="@(ViewBag.Sort == "name")">По названию</option>
+        <option value="type" selected="@(ViewBag.Sort == "type")">По типу самолёта</option>
+        <option value="range" selected="@(ViewBag.Sort == "range")">По дальности полёта</option>
+        <option value="passengers" selected="@(ViewBag.Sort == "passengers")">По пассажировместимости</option>
+        <option value="cargo" selected="@(ViewBag.Sort == "cargo")">По грузоподъёмности</option>
+        <option value="fuel" selected="@(ViewBag.Sort == "fuel")">По расходу топлива</option>
+    </select>
+
+    <select name="direction">
+        <option value="asc" selected="@(ViewBag.Direction != "desc")">По возрастанию ↑</option>
+        <option value="desc" selected="@(ViewBag.Direction == "desc")">По убыванию ↓</option>
+    </select>
+
+    <details class="advanced-filters">
+        <summary>＋ Дополнительные фильтры</summary>
+        <div class="advanced-filter-grid">
+            <label>Пассажировместимость от
+                <input type="number" min="0" name="minPassengers" value="@ViewBag.MinPassengers" />
+            </label>
+            <label>Пассажировместимость до
+                <input type="number" min="0" name="maxPassengers" value="@ViewBag.MaxPassengers" />
+            </label>
+            <label>Грузоподъёмность от (т)
+                <input type="number" min="0" step="0.1" name="minCargo" value="@ViewBag.MinCargo" />
+            </label>
+            <label>Грузоподъёмность до (т)
+                <input type="number" min="0" step="0.1" name="maxCargo" value="@ViewBag.MaxCargo" />
+            </label>
+            <label>Дальность от (км)
+                <input type="number" min="0" name="minRange" value="@ViewBag.MinRange" />
+            </label>
+            <label>Дальность до (км)
+                <input type="number" min="0" name="maxRange" value="@ViewBag.MaxRange" />
+            </label>
+            <label>Расход топлива от (кг/ч)
+                <input type="number" min="0" step="0.1" name="minFuel" value="@ViewBag.MinFuel" />
+            </label>
+            <label>Расход топлива до (кг/ч)
+                <input type="number" min="0" step="0.1" name="maxFuel" value="@ViewBag.MaxFuel" />
+            </label>
+        </div>
+    </details>
+
+    <button class="filter-button" type="submit">Применить</button>
+    <a class="filter-button" asp-action="Index">Сбросить</a>
+</form>
+
+<div class="results-line">
+    <span>Найдено воздушных судов: <b>@Model.Count</b></span>
+    <span>Сортировка: <b>
+        @(ViewBag.Sort switch {
+            "range" => "Дальность полёта",
+            "passengers" => "Пассажировместимость",
+            "cargo" => "Грузоподъёмность",
+            "fuel" => "Расход топлива",
+            "type" => "Тип самолёта",
+            _ => "Название"
+        })
+        · @(ViewBag.Direction == "desc" ? "по убыванию" : "по возрастанию")
+    </b></span>
+</div>
+
+<div class="aircraft-grid">
+    @foreach (var a in Model)
+    {
+        <div class="aircraft-card">
+            <div class="aircraft-card-top">
+                <span class="type-badge @a.Type.ToLowerInvariant()">
+                    @(a.Type == "Passenger" ? "PASSENGER" : a.Type == "Cargo" ? "CARGO" : "BUSINESS")
+                </span>
+                <span class="aircraft-id">AF-@a.Id.ToString("000")</span>
+            </div>
+
+            <div class="aircraft-visual">
+                <div class="visual-ring"></div>
+                <span>✈</span>
+            </div>
+
+            <div class="aircraft-title">
+                <h3>@a.Model</h3>
+                <p>@(a.Manufacturer ?? "Производитель не указан")</p>
+            </div>
+
+            <div class="aircraft-metrics">
+                <div>
+                    <b>@a.FlightRange.ToString("N0")</b>
+                    <small>Дальность, км</small>
+                </div>
+                <div>
+                    <b>@a.PassengerCapacity</b>
+                    <small>Пассажиры</small>
+                </div>
+                <div>
+                    <b>@a.CargoCapacity.ToString("N1") т</b>
+                    <small>Груз</small>
+                </div>
+            </div>
+
+            <div class="aircraft-extra-metric">
+                <span>Расход топлива</span>
+                <b>@a.FuelConsumption.ToString("N0") кг/ч</b>
+            </div>
+
+            <a class="card-open" asp-action="Details" asp-route-id="@a.Id">
+                Открыть характеристики <span>↗</span>
+            </a>
+        </div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <span>✈</span>
+        <h3>Самолёты не найдены</h3>
+        <p>Измените параметры фильтрации или сбросьте фильтры.</p>
+        <a asp-action="Index" class="btn-primary-custom">Сбросить фильтры</a>
+    </div>
+}
