@@ -1,0 +1,4 @@
+@model WebLabs.DAL.Entities.Aircraft
+@{ ViewData["Title"] = "Добавить самолёт"; ViewData["PageHeading"] = "Новый самолёт"; }
+<div class="form-page"><a class="back-link" asp-action="Index">← Вернуться в авиапарк</a><div class="form-card"><span class="eyebrow accent">FLEET MANAGEMENT / NEW ENTRY</span><h2>Добавить воздушное судно</h2><p class="form-lead">Заполните технические характеристики. Самолёт появится в общем каталоге.</p><form asp-action="Create" method="post"><partial name="_Form" model="Model" /><div class="form-actions"><a class="btn-cancel" asp-action="Index">Отмена</a><button class="btn-primary-custom" type="submit">Сохранить самолёт <span>→</span></button></div></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

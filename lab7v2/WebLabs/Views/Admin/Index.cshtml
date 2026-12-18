@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Администрирование";
+    ViewData["PageHeading"] = "Панель администратора";
+    var users = ViewBag.Users as List<WebLabs.Controllers.AdminUserRow>
+        ?? new List<WebLabs.Controllers.AdminUserRow>();
+}
+<div class="list-intro">
+    <div>
+        <span class="eyebrow accent">AERO FLEET / CONTROL CENTER</span>
+        <h2>Панель администратора</h2>
+        <p>Пользователи, роли и безопасность системы.</p>
+    </div>
+</div>
+<div class="admin-stats">
+    <div class="admin-stat"><span>Всего пользователей</span><strong>@ViewBag.TotalUsers</strong></div>
+    <div class="admin-stat"><span>Администраторы</span><strong>@ViewBag.AdminCount</strong></div>
+    <div class="admin-stat"><span>Доступные роли</span><strong>@ViewBag.RoleNames</strong></div>
+</div>
+<section class="admin-section">
+    <div class="panel-head"><h3>Управление пользователями</h3></div>
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead><tr><th>Аккаунт</th><th>Роль</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody>
+            @foreach (var user in users)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td><span class="admin-role">@(user.IsAdmin ? "ADMIN" : "USER")</span></td>
+                    <td>@(user.Locked ? "Заблокирован" : "Активен")</td>
+                    <td class="admin-actions">
+                        <form asp-controller="Admin" asp-action="ToggleAdmin" asp-route-id="@user.Id" method="post">
+                            <button class="admin-btn" type="submit">@(user.IsAdmin ? "Снять Admin" : "Назначить Admin")</button>
+                        </form>
+                        <form asp-controller="Admin" asp-action="ToggleLock" asp-route-id="@user.Id" method="post">
+                            <button class="admin-btn danger" type="submit">@(user.Locked ? "Разблокировать" : "Заблокировать")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

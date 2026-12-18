@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Администрирование";
+    ViewData["PageHeading"] = "Панель администратора";
+    var users = ViewBag.Users as List<WebLabs.Controllers.AdminUserRow>
+        ?? new List<WebLabs.Controllers.AdminUserRow>();
+}
+
+<div class="list-intro">
+    <div>
+        <span class="eyebrow accent">AERO FLEET / ADMINISTRATION</span>
+        <h2>Панель управления</h2>
+        <p>Управление пользователями и доступом к системе.</p>
+    </div>
+</div>
+
+@if (TempData["AdminError"] != null)
+{
+    <div class="alert alert-warning">@TempData["AdminError"]</div>
+}
+
+<div class="admin-stats">
+    <div class="admin-stat"><span>Пользователи</span><strong>@ViewBag.TotalUsers</strong></div>
+    <div class="admin-stat"><span>Администраторы</span><strong>@ViewBag.AdminCount</strong></div>
+    <div class="admin-stat"><span>Роли системы</span><strong>@string.Join(", ", (ViewBag.Roles as List<string>) ?? new())</strong></div>
+</div>
+
+<section class="admin-section">
+    <h3>Пользователи системы</h3>
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Роль</th>
+                    <th>Статус</th>
+                    <th>Управление</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in users)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@(user.IsAdmin ? "Admin" : "User")</td>
+                    <td>@(user.Locked ? "Заблокирован" : "Активен")</td>
+                    <td class="admin-actions">
+                        <form asp-action="ToggleAdmin" asp-route-id="@user.Id" method="post">
+                            <button class="btn btn-sm btn-outline-primary" type="submit">
+                                @(user.IsAdmin ? "Снять Admin" : "Назначить Admin")
+                            </button>
+                        </form>
+                        <form asp-action="ToggleLock" asp-route-id="@user.Id" method="post">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                @(user.Locked ? "Разблокировать" : "Заблокировать")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

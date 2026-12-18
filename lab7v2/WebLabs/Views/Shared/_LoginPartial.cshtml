@@ -1,12 +1,17 @@
-@using Microsoft.AspNetCore.Identity
+﻿@using Microsoft.AspNetCore.Identity
 @using WebLabs.DAL.Entities
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 <div class="account-area">
 @if (SignInManager.IsSignedIn(User))
 {
-    <a class="account-user" asp-area="Identity" asp-page="/Account/Manage/Index"><span class="avatar">@(User.Identity?.Name?.Substring(0, 1).ToUpperInvariant() ?? "U")</span><span>@User.Identity?.Name</span></a>
-    <form class="logout-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")"><button type="submit" class="logout-link">Выйти</button></form>
+    <a class="account-user" asp-area="Identity" asp-page="/Account/Manage/Index">
+        <span class="avatar">@(User.Identity?.Name?.Substring(0, 1).ToUpperInvariant() ?? "U")</span>
+        <span>@User.Identity?.Name</span>
+    </a>
+    <form class="logout-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")">
+        <button type="submit" class="logout-link">Выйти</button>
+    </form>
 }
 else
 {

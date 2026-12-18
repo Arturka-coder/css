@@ -1,0 +1,4 @@
+@model WebLabs.DAL.Entities.Aircraft
+@{ ViewData["Title"] = "Редактировать самолёт"; ViewData["PageHeading"] = "Редактирование"; }
+<div class="form-page"><a class="back-link" asp-action="Details" asp-route-id="@Model.Id">← Вернуться к характеристикам</a><div class="form-card"><span class="eyebrow accent">FLEET MANAGEMENT / EDIT ENTRY</span><h2>Изменить данные самолёта</h2><form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><partial name="_Form" model="Model" /><div class="form-actions"><a class="btn-cancel" asp-action="Details" asp-route-id="@Model.Id">Отмена</a><button class="btn-primary-custom" type="submit">Сохранить изменения <span>→</span></button></div></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

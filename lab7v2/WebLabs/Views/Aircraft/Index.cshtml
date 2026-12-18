@@ -11,7 +11,7 @@
         <h2>Ваш авиапарк</h2>
         <p>Поиск, сортировка и анализ технических характеристик воздушных судов.</p>
     </div>
-    <a class="btn-primary-custom" asp-action="Create">＋ Добавить самолёт</a>
+    @if (User.IsInRole("Admin")) { <a class="btn-primary-custom" asp-action="Create">＋ Добавить самолёт</a> }
 </div>
 
 <form method="get" class="filter-panel">

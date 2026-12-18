@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Аналитика";
+    ViewData["PageHeading"] = "Аналитика авиапарка";
+}
+<div class="list-intro">
+    <div><span class="eyebrow accent">FLEET INTELLIGENCE / 03</span>
+    <h2>Аналитика авиапарка</h2>
+    <p>Показатели рассчитываются по текущим данным базы данных.</p></div>
+</div>
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-top">Всего самолётов</div><div class="stat-value">@ViewBag.Total</div></div>
+    <div class="stat-card"><div class="stat-top">Пассажирские</div><div class="stat-value">@ViewBag.Passenger</div></div>
+    <div class="stat-card"><div class="stat-top">Грузовые</div><div class="stat-value">@ViewBag.Cargo</div></div>
+    <div class="stat-card"><div class="stat-top">Бизнес-джеты</div><div class="stat-value">@ViewBag.Business</div></div>
+</div>
+<div class="admin-stats">
+    <div class="admin-stat"><span>Средняя дальность</span><strong>@(((double)ViewBag.AverageRange).ToString("N0")) км</strong></div>
+    <div class="admin-stat"><span>Средняя вместимость</span><strong>@(((double)ViewBag.AveragePassengers).ToString("N1")) мест</strong></div>
+    <div class="admin-stat"><span>Средняя грузоподъёмность</span><strong>@(((double)ViewBag.AverageCargo).ToString("N1")) т</strong></div>
+    <div class="admin-stat"><span>Средний расход топлива</span><strong>@(((double)ViewBag.AverageFuel).ToString("N0")) кг/ч</strong></div>
+</div>
+<section class="admin-section">
+    <h3>Лидеры по характеристикам</h3>
+    <div class="analytics-leaders">
+        @if (ViewBag.LongestRange != null) { <div class="leader-card"><span>Максимальная дальность</span><b>@ViewBag.LongestRange.Model</b><small>@(((WebLabs.DAL.Entities.Aircraft)ViewBag.LongestRange).FlightRange.ToString("N0")) км</small></div> }
+        @if (ViewBag.LowestFuel != null) { <div class="leader-card"><span>Минимальный расход топлива</span><b>@ViewBag.LowestFuel.Model</b><small>@(((WebLabs.DAL.Entities.Aircraft)ViewBag.LowestFuel).FuelConsumption.ToString("N0")) кг/ч</small></div> }
+        @if (ViewBag.HighestCargo != null) { <div class="leader-card"><span>Максимальная грузоподъёмность</span><b>@ViewBag.HighestCargo.Model</b><small>@(((WebLabs.DAL.Entities.Aircraft)ViewBag.HighestCargo).CargoCapacity.ToString("N1")) т</small></div> }
+    </div>
+</section>

@@ -1,0 +1,3 @@
+@model WebLabs.DAL.Entities.Aircraft
+@{ ViewData["Title"] = "Удаление самолёта"; ViewData["PageHeading"] = "Удаление из авиапарка"; }
+<div class="form-page"><div class="form-card delete-card"><span class="delete-icon">!</span><span class="eyebrow">CONFIRM ACTION</span><h2>Удалить воздушное судно?</h2><p>Вы собираетесь удалить <b>@Model.Model</b> из авиапарка. Это действие нельзя отменить.</p><form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><div class="form-actions"><a class="btn-cancel" asp-action="Details" asp-route-id="@Model.Id">Отмена</a><button class="btn-danger-custom" type="submit">Да, удалить</button></div></form></div></div>
